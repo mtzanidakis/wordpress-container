@@ -1,4 +1,4 @@
-FROM alpine:3.24 AS wp-download
+FROM alpine:3.25 AS wp-download
 WORKDIR /tmp
 ADD https://wordpress.org/wordpress-7.1.5.tar.gz wordpress.tar.gz
 RUN echo "f79cd80a8f8152edd88ef9be859ae765f2ec6c36 *wordpress.tar.gz" | sha1sum -c && \
@@ -7,7 +7,7 @@ RUN echo "f79cd80a8f8152edd88ef9be859ae765f2ec6c36 *wordpress.tar.gz" | sha1sum 
 
 FROM wordpress:cli AS wp-cli
 
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk update && \
 	apk --no-cache upgrade
 RUN apk add --no-cache \
